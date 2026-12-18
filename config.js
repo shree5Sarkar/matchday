@@ -1,7 +1,7 @@
-// Matchday settings. Paste your Supabase project's URL and anon (public) key here.
-// Find them in Supabase: Project Settings > API. The anon key is safe to publish:
-// the database rules in supabase/schema.sql decide what each person can change.
+// Matchday settings: your Supabase project's URL and publishable (public) key.
+// The publishable key is safe to publish: the database rules in supabase/schema.sql
+// decide what each person can change. Never put a secret or service_role key here.
 window.MATCHDAY_CONFIG = {
-  url: 'https://YOUR-PROJECT.supabase.co',
-  anonKey: 'YOUR-ANON-KEY'
+  url: 'https://bgvycxgmkdtkvicnnjdr.supabase.co',
+  anonKey: 'sb_publishable_0qkzYsY9qgSYHkn3qEhDQA_kZggjRdp'
 };
