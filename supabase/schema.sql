@@ -94,6 +94,14 @@ $$;
 revoke all on function public.club_join(text), public.club_leave(text) from public, anon;
 grant execute on function public.club_join(text), public.club_leave(text) to authenticated;
 
+-- ---------- API access ----------
+-- Lets the website reach the tables. What each person may actually do is
+-- decided by the row level security rules below.
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles, public.clubs, public.comps, public.entries, public.matches, public.free_agents to anon;
+grant select, insert, update, delete on public.profiles, public.clubs, public.comps, public.entries, public.matches, public.free_agents, public.accounts to authenticated;
+revoke all on public.accounts from anon;
+
 -- ---------- Row level security ----------
 alter table public.profiles    enable row level security;
 alter table public.accounts    enable row level security;
